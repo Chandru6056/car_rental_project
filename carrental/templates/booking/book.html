@@ -1,0 +1,50 @@
+{% extends 'home/base.html' %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto my-12 p-8 bg-white rounded-2xl shadow-lg text-center">
+
+    <!-- Success Icon -->
+    <div class="text-green-600 text-6xl mb-4">
+        ✓
+    </div>
+
+    <!-- Success Message -->
+    <h1 class="text-3xl font-bold text-gray-800 mb-4">
+        Booking Successful!
+    </h1>
+
+    <p class="text-gray-600 text-lg mb-6">
+        Your booking for <span class="font-semibold text-indigo-600">
+            {{ car.car_name }}
+        </span> has been confirmed.
+        please pay 
+        {{booking.price}} Rs Using Cash/UPI
+    </p>
+
+    <!-- Additional Message -->
+    <div class="bg-indigo-50 p-6 rounded-xl mb-6">
+        <p class="text-gray-700 text-lg">
+            🚗 Please wait, your car will arrive soon.
+        </p>
+        <p class="text-gray-700 mt-3">
+            If you have any queries, please contact our customer care.
+        </p>
+        <p class="text-indigo-600 font-semibold mt-2 text-xl">
+            📞 +91 6384676056
+        </p>
+    </div>
+    {% if booking.status == "Booked" %}
+<a href="{% url 'cancel_booking' booking.id %}" 
+   class="bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition ml-4">
+   Cancel Booking
+</a>
+{% endif %}
+    <!-- Back to Home -->
+    <a href="{% url 'home' %}" 
+       class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

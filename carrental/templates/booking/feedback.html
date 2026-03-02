@@ -1,0 +1,35 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+{% if request.user.is_authenticated %}
+<div class="mt-8 p-4 bg-gray-100 rounded-xl">
+  <h2 class="text-xl font-bold mb-4">Add Review</h2>
+
+  <form method="POST" action="{% url 'add_review' car.pk %}">
+    {% csrf_token %}
+
+    <!-- Rating -->
+    <label class="block mb-2 font-medium">Rating (1-5)</label>
+    <select name="rating" class="w-full border rounded px-3 py-2 mb-4" required>
+      <option value="1">1 ⭐</option>
+      <option value="2">2 ⭐</option>
+      <option value="3">3 ⭐</option>
+      <option value="4">4 ⭐</option>
+      <option value="5">5 ⭐</option>
+    </select>
+
+    <!-- Description -->
+    <label class="block mb-2 font-medium">Review</label>
+    <textarea name="description" rows="3"
+      class="w-full border rounded px-3 py-2 mb-4" required></textarea>
+
+    <button type="submit"
+      class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+      Submit Review
+    </button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

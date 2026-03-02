@@ -1,0 +1,51 @@
+{% extends 'home/base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="bg-gray-200 min-h-screen flex justify-center items-center py-10">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Signup</h2>
+
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-4">
+                    {% if field.field.widget.input_type == "checkbox" %}
+                        <!-- Checkbox Field -->
+                        <div class="flex items-center space-x-2">
+                            {{ field|add_class:"h-4 w-4" }}
+                            <label class="text-gray-600" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        </div>
+                    {% else %}
+                        <!-- Regular Input Field -->
+                        <label class="block text-gray-600 mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field|add_class:"w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" }}
+                    {% endif %}
+
+                    <!-- Field-specific errors -->
+                    {% if field.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ field.errors.0 }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                Sign Up
+            </button>
+        </form>
+
+        <!-- Link to login -->
+        <p class="mt-5 text-center text-gray-600">
+            Already have an account? 
+            <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Log in</a>
+        </p>
+
+        <!-- General form error -->
+        {% if error %}
+            <p class="mt-4 text-center text-red-500 text-sm">{{ error }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

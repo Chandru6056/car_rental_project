@@ -1,0 +1,109 @@
+{% extends 'home/base.html' %}
+{% block content %}
+
+<div class="max-w-4xl mx-auto my-8 p-6 bg-white rounded-2xl shadow-md">
+
+  <!-- Car Image -->
+  <img src="{{ car.car_image.url }}" class="w-full h-96 object-cover rounded-xl mb-6">
+
+  <!-- Car Info -->
+  <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ car.car_name }}</h1>
+  <p class="text-gray-600 text-lg mb-2">Model: {{ car.model_name }}</p>
+
+  <p class="text-indigo-600 font-bold text-2xl mb-6">
+    ₹{{ car.rent }} <span class="text-gray-500 text-lg font-normal">/hour</span>
+  </p>
+
+  <!-- Booking Form -->
+  <form method="POST" action="{% url 'book_car' car.pk %}">
+    {% csrf_token %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- Start Date -->
+      <div>
+        <label class="block font-medium">Start Date</label>
+        <input type="date" name="start_date" required class="w-full border rounded-lg px-3 py-2">
+      </div>
+
+      <!-- End Date -->
+      <div>
+        <label class="block font-medium">End Date</label>
+        <input type="date" name="end_date" required class="w-full border rounded-lg px-3 py-2">
+      </div>
+
+      <!-- Start Time -->
+      <div>
+        <label class="block font-medium">Start Time</label>
+        <input type="time" id="start_time" name="start_time" required class="w-full border rounded-lg px-3 py-2">
+        <p id="start_display" class="text-sm text-gray-600 mt-1"></p>
+      </div>
+
+      <!-- End Time -->
+      <div>
+        <label class="block font-medium">End Time</label>
+        <input type="time" id="end_time" name="end_time" required class="w-full border rounded-lg px-3 py-2">
+        <p id="end_display" class="text-sm text-gray-600 mt-1"></p>
+      </div>
+
+    </div>
+
+    <!-- Price Preview -->
+    <p class="mt-6 text-lg font-semibold">
+      Rent per hour: ₹{{ car.rent }}
+    </p>
+
+    <button type="submit" class="mt-4 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700">
+      Book Car
+    </button>
+  </form>
+
+  <a href="{% url 'home' %}" class="inline-block mt-6 text-gray-500 hover:text-gray-700">
+    ← Back to Home
+  </a>
+
+</div>
+
+<!-- Customer Reviews Section -->
+<div class="max-w-4xl mx-auto my-8 p-6 bg-white rounded-2xl shadow-md">
+
+  <h2 class="text-2xl font-bold mb-4">Customer Reviews</h2>
+
+  {% for review in rating %}
+    <div class="border-b py-4">
+      <p class="font-semibold">{{ review.user.username }}</p>
+      <p class="text-yellow-500">
+        {{ review.rating }} ⭐
+      </p>
+      <p class="text-gray-700">{{ review.description }}</p>
+      <p class="text-sm text-gray-400">{{ review.created_at|date:"M d, Y H:i" }}</p>
+    </div>
+  {% empty %}
+    <p>No reviews yet.</p>
+  {% endfor %}
+
+</div>
+
+<script>
+  function convertTo12Hour(time) {
+    if (!time) return "";
+    let [hours, minutes] = time.split(":");
+    hours = parseInt(hours);
+    let ampm = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    return `${hours}:${minutes} ${ampm}`;
+  }
+
+  document.getElementById("start_time").addEventListener("change", function () {
+    document.getElementById("start_display").innerText =
+      "Selected Time: " + convertTo12Hour(this.value);
+  });
+
+  document.getElementById("end_time").addEventListener("change", function () {
+    document.getElementById("end_display").innerText =
+      "Selected Time: " + convertTo12Hour(this.value);
+  });
+</script>
+
+{% endblock %}

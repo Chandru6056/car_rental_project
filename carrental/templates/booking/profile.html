@@ -1,0 +1,80 @@
+{% extends 'home/base.html' %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto my-10 px-6">
+
+    <div class="bg-white shadow-lg rounded-2xl p-8">
+
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">
+            My Bookings
+        </h1>
+
+        {% if bookings %}
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="bg-gray-100 text-gray-700">
+                        <th class="p-3 text-left">Car Name</th>
+                        <th class="p-3 text-left">Hours</th>
+                        <th class="p-3 text-left">Total Price</th>
+                        <th class="p-3 text-left">Status</th>
+                        <th class="p-3 text-left">Date</th>
+                        <th class="p-3 text-left">Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr class="border-b hover:bg-gray-50 transition">
+                        <td class="p-3 font-medium">
+                            {{ booking.car.car_name }}
+                        </td>
+
+                        <td class="p-3">
+                            {{ booking.hours }}
+                        </td>
+
+                        <td class="p-3 text-indigo-600 font-semibold">
+                            ₹{{ booking.price }}
+                        </td>
+
+                        <td class="p-3">
+                            <span class="{% if booking.status == 'Booked' %}text-green-600{% else %}text-red-600{% endif %} font-semibold">
+                                {{ booking.status }}
+                            </span>
+                        </td>
+
+                        <td class="p-3 text-gray-600">
+                            {{ booking.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td class="p-3 text-gray-600">
+                            <a href="{% url 'add_review' booking.car.id%}">Feedback</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <!-- No Booking Message -->
+        <div class="text-center py-10">
+            <p class="text-xl text-gray-500">
+                🚗 You have no bookings yet.
+            </p>
+            <a href="{% url 'home' %}"
+               class="inline-block mt-4 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition">
+               Book a Car Now
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

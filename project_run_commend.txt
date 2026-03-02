@@ -1,0 +1,15 @@
+1) go to search  menu search commend promt
+2) inside cmd type- d:
+3)cd project
+4)activate virutalenvironment    :    project_venv\Scripts\activate.bat
+
+5) show libariraies : pip freeze
+
+6)cd carrental
+
+7)py manage.py runserver
+
+copy url and paste browse
+
+
+http://127.0.0.1:8000/login/
